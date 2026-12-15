@@ -49,7 +49,7 @@ SpeakUp is a modern, production-minded web application engineered to elevate com
 
 | Layer | Technologies |
 |---|---|
-| **Frontend** | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, Framer Motion, Recharts, Lucide Icons, Axios |
+| **Frontend** | Next.js 16 (App Router), React 19, JavaScript (JSX), Tailwind CSS, Framer Motion, Recharts, Lucide Icons, Axios |
 | **Backend** | Node.js, Express.js (CommonJS), MongoDB, Mongoose, JWT (HTTP-only cookies), bcryptjs, Multer, Helmet, express-rate-limit |
 | **Analysis** | MediaPipe Tasks Vision (client-side), Web Audio API, Web Speech Recognition, Gemini / OpenAI API |
 
@@ -62,11 +62,10 @@ SpeakUp/
 ├── frontend/                     # Next.js 16 Application
 │   ├── src/
 │   │   ├── app/
-│   │   │   ├── page.tsx          # SaaS Landing Page
+│   │   │   ├── page.js           # Interactive User Dashboard (Home)
 │   │   │   ├── login/            # Sign In Page
 │   │   │   ├── register/         # Registration with Goals & Languages
 │   │   │   ├── forgot-password/  # Password Recovery
-│   │   │   ├── dashboard/        # Interactive User Dashboard
 │   │   │   ├── scenarios/        # Scenario Library & Config Modal
 │   │   │   ├── practice/[id]/    # Live Recording Studio & AI Partner
 │   │   │   ├── analysis/[id]/    # Comprehensive Multimodal Report
@@ -74,7 +73,7 @@ SpeakUp/
 │   │   │   └── settings/         # Profile, Preferences, Privacy, Data Deletion
 │   │   ├── components/
 │   │   │   ├── ui/               # Button, Card, Badge, Modal, Input, Toast
-│   │   │   └── layout/           # Navbar, Footer, Sidebar, AppLayout
+│   │   │   └── layout/           # Navbar, Sidebar, AppLayout
 │   │   ├── context/              # AuthContext (HTTP-only session restoration)
 │   │   ├── data/                 # 14+ Scenarios & Categories
 │   │   └── lib/                  # Centralized Axios client & MediaPipe Vision
