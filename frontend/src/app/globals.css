@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  /* User's Professional Purple Palette */
+  --purple-deep: #4B3F6E;
+  --purple-primary: #6C5F8D;
+  --purple-lavender: #9C8CB9;
+  --purple-lilac: #BA96C1;
+  --warm-stone: #DCD7D5;
+
+  /* Light & Bright SaaS Surfaces */
+  --background: #FAF8FC;
+  --foreground: #2D2545;
+  --card: #FFFFFF;
+  --muted-text: #6C5F8D;
+  --border-soft: #E8E3EC;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--purple-primary);
+  --color-primary-deep: var(--purple-deep);
+  --color-lavender: var(--purple-lavender);
+  --color-lilac: var(--purple-lilac);
+  --color-stone: var(--warm-stone);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Bright, airy, light purple-tinted background everywhere */
+body {
+  background-color: #FAF8FC;
+  color: #2D2545;
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Soft curved scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F4F1F8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb {
+  background: #9C8CB9;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6C5F8D;
+}
+
+* {
+  border-color: #E8E3EC;
+}
+
+/* Organic blob curve utility for decorative aesthetics */
+.curved-blob {
+  border-radius: 62% 38% 46% 54% / 60% 44% 56% 40%;
+}
