@@ -149,6 +149,7 @@ function PracticeStudioContent({ params }) {
   // 2. Request browser Camera and Microphone permissions
   useEffect(() => {
     let localStream = null;
+    let disposed = false;
 
     async function initMedia() {
       try {
@@ -158,6 +159,10 @@ function PracticeStudioContent({ params }) {
           audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
         });
 
+        if (disposed) {
+          localStream.getTracks().forEach((track) => track.stop());
+          return;
+        }
         streamRef.current = localStream;
         if (videoRef.current) {
           videoRef.current.srcObject = localStream;
@@ -176,9 +181,11 @@ function PracticeStudioContent({ params }) {
 
     // Clean up camera/mic when leaving page
     return () => {
-      if (localStream) {
-        localStream.getTracks().forEach((track) => track.stop());
-      }
+      disposed = true;
+      const stream = streamRef.current || localStream;
+      if (stream) stream.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+      if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
       if (audioAnimationRef.current) {
         cancelAnimationFrame(audioAnimationRef.current);
       }
