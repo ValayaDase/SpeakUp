@@ -1,6 +1,7 @@
 const Analysis = require('../models/Analysis');
 const Session = require('../models/Session');
 const Recording = require('../models/Recording');
+const fs = require('fs');
 const { analyzeSpeech } = require('../services/speechAnalysisService');
 const { generateFeedback } = require('../services/aiFeedbackService');
 const { sendSuccess, sendError } = require('../utils/apiResponse');
@@ -81,6 +82,20 @@ const createOrUpdateAnalysis = async (req, res, next) => {
     // Update session status
     session.status = 'analyzed';
     await session.save();
+
+    // The video is only needed during submission. Remove it after the report
+    // has been saved so failed analyses can still be retried with the upload.
+    if (recording) {
+      try {
+        if (recording.filePath && fs.existsSync(recording.filePath)) {
+          fs.unlinkSync(recording.filePath);
+        }
+        await Recording.deleteOne({ _id: recording._id });
+      } catch (cleanupError) {
+        // Keep the completed analysis successful even if storage cleanup fails.
+        console.warn('Could not remove analyzed recording:', cleanupError.message);
+      }
+    }
 
     return sendSuccess(res, 200, 'Analysis completed successfully', {
       analysis,
